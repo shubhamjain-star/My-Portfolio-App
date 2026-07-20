@@ -1,0 +1,19 @@
+# Dependencies
+frontend/vite-project/node_modules/
+
+# Environment variables
+frontend/vite-project/.env
+
+# Build output
+frontend/vite-project/dist/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

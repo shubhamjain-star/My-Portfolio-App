@@ -118,59 +118,59 @@ export default function Contact() {
     } catch (error) {
       console.error(error);
       toast.error("Failed to send message.");
-    } finally {
+    } 
+    finally {
       setLoading(false);
     }
   };
 
   return (
-    <div>
+    <div className="w-full px-4 sm:px-6 lg:px-12 py-6 sm:py-10">
       {/* Heading */}
-      <div className="flex flex-col items-center min-h-24">
-        <div className="flex gap-2 font-bold text-3xl pt-5 pb-5">
+      <div className="flex flex-col items-center justify-center min-h-20 sm:min-h-24 mb-6 sm:mb-8 text-center">
+        <div className="flex gap-2 font-bold text-2xl sm:text-3xl lg:text-4xl pt-2 pb-2">
           <h3 className="text-white">{contact.title1}</h3>
           <h3 className="text-cyan-500">{contact.title2}</h3>
         </div>
 
-        <p className="text-white text-lg ml-4">
+        <p className="text-white text-sm sm:text-base lg:text-lg">
           {contact.title3}
         </p>
       </div>
 
-      {/* Content */}
-      <div className="flex gap-5">
+      {/* Content Layout */}
+      <div className="flex flex-col lg:flex-row items-start justify-center gap-6 sm:gap-8 max-w-7xl mx-auto">
 
-        {/* Left */}
-        <div className="flex flex-col w-full max-w-md gap-5 ml-8">
+        {/* Left Section (Name & Email Inputs) */}
+        <div className="flex flex-col w-full max-w-md mx-auto lg:mx-0 lg:w-1/3 gap-4 sm:gap-5">
+          <div className="flex flex-col gap-2">
+            <label className="text-white text-base sm:text-lg">
+              {contact.name}
+            </label>
+            <InputField
+              name="name"
+              placeholder={contact.name}
+              value={formData.name}
+              onChange={handleChange}
+            />
+          </div>
 
-          <label className="text-white text-lg">
-            {contact.name}
-          </label>
-
-          <InputField
-            name="name"
-            placeholder={contact.name}
-            value={formData.name}
-            onChange={handleChange}
-          />
-
-          <label className="text-white text-lg">
-            {contact.email}
-          </label>
-
-          <InputField
-            type="email"
-            name="email"
-            placeholder={contact.email}
-            value={formData.email}
-            onChange={handleChange}
-          />
-
+          <div className="flex flex-col gap-2">
+            <label className="text-white text-base sm:text-lg">
+              {contact.email}
+            </label>
+            <InputField
+              type="email"
+              name="email"
+              placeholder={contact.email}
+              value={formData.email}
+              onChange={handleChange}
+            />
+          </div>
         </div>
 
-        {/* Middle */}
-        <div className="flex flex-col w-full max-w-md gap-5 mt-12">
-
+        {/* Middle Section (Message & Submit Button) */}
+        <div className="flex flex-col w-full max-w-md mx-auto lg:mx-0 lg:w-1/3 gap-4 sm:gap-5 lg:mt-9">
           <TextAreaField
             name="message"
             placeholder={contact.message}
@@ -183,15 +183,14 @@ export default function Contact() {
             type="button"
             onClick={sendEmail}
             disabled={loading}
-            className="bg-cyan-600 text-white py-3 rounded-lg hover:bg-cyan-800 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-cyan-600 text-white py-3 rounded-lg hover:bg-cyan-800 transition duration-300 font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {loading ? "Sending..." : "Send Message"}
           </button>
-
         </div>
 
-        {/* Right */}
-        <div className="flex flex-col gap-10 mt-12">
+        {/* Right Section (Contact Info Cards) */}
+        <div className="flex flex-col sm:flex-row lg:flex-col w-full max-w-md mx-auto lg:mx-0 lg:w-1/3 gap-6 sm:gap-8 sm:justify-center lg:justify-start lg:mt-9">
           {contact.info.map((item, index) => (
             <ContactInfoCard
               key={index}

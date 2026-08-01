@@ -1,5 +1,7 @@
 import githubImg from "../assets/mygitimg.png";
 import portfolioImg from "../assets/portfoliopage.png";
+import yourcartimg from "../assets/yourcartimg.png";
+import codelensimg from "../assets/codelensimg.png";
 
 const content = {
   home: {
@@ -138,7 +140,7 @@ const content = {
       {
         role: "Frontend Developer Intern",
         company: "Empover I Tech Pvt. Ltd.",
-        duration: "Jul 2026 - Present",
+        duration: "1st July- 24th July",
         description:"Developed responsive web applications using React.js, Tailwind CSS and Redux. Built reusable components, integrated REST APIs and collaborated with the development team."
       }
     ]
@@ -151,19 +153,19 @@ const content = {
   projects: [
     {
       id: 1,
-      title: "Repo Hub",
-      image: githubImg,
+      title: "YourCart",
+      image: yourcartimg,
       description:
-        "A comprehensive code hosting platform that enables users to securely create repositories, upload files, and manage commits through a clean, responsive interface.",
+        "A responsive e-commerce platform with product browsing, search, category filtering, cart & wishlist management, and light/dark mode for a smooth shopping experience.",
 
       technologies: [
-        "React",
+        "Reactjs",
+        "Vite",
         "Tailwind CSS",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Azure",
-        "JWT",
+        "Redux ToolKit",
+        "React Router",
+        "Javascript",
+        
       ],
 
       githubLink: "https://github.com/yourusername/github-clone",
@@ -185,6 +187,26 @@ const content = {
 
       githubLink: "https://github.com/yourusername/portfolio",
     },
+
+
+    {
+      id: 3,
+      title: "CodeLens AI ",
+      image: codelensimg,
+      description:
+       "An intelligent code analysis tool that provides AI-powered feedback on bugs, code quality, complexity, and optimization suggestions to help developers write cleaner and more efficient code.",
+      technologies: [
+        "Reactjs",
+        "nodejs",
+        "expressjs",
+        "MongoDB",
+        "Gemini API",
+        "Javascript",
+        "Tailwind CSS",
+      ],
+
+      githubLink: "https://github.com/yourusername/portfolio",
+    }
   ],
 },
 
